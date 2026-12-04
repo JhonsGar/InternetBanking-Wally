@@ -1,0 +1,41 @@
+@baseUrl = http://localhost:5095
+@token = PEGAR_AQUI_EL_TOKEN_DEVUELTO_POR_LOGIN
+
+### Estado de la API
+GET {{baseUrl}}/
+
+### Iniciar sesión con la cédula demo
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "cedula": "001-1234567-8"
+}
+
+### Perfil del cliente autenticado
+GET {{baseUrl}}/api/clientes/me
+Authorization: Bearer {{token}}
+
+### Cuentas del cliente
+GET {{baseUrl}}/api/cuentas
+Authorization: Bearer {{token}}
+
+### Saldo de la cuenta 1
+GET {{baseUrl}}/api/cuentas/1/saldo
+Authorization: Bearer {{token}}
+
+### Movimientos de la cuenta 1
+GET {{baseUrl}}/api/cuentas/1/transacciones
+Authorization: Bearer {{token}}
+
+### Transferencia de prueba entre las cuentas 1 y 2
+POST {{baseUrl}}/api/transferencias
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "cuentaOrigenId": 1,
+  "cuentaDestinoId": 2,
+  "monto": 100.00,
+  "descripcion": "Prueba de transferencia"
+}

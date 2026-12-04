@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+.vs/
+.vscode/.ropeproject/
+*.user
+*.suo
+.env
+appsettings.Local.json

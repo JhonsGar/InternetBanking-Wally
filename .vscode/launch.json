@@ -1,0 +1,31 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Backend .NET 11",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-backend",
+      "program": "${workspaceFolder}/backend/InternetBanking.API/bin/Debug/net11.0/InternetBanking.API.dll",
+      "args": ["--urls", "http://localhost:5095"],
+      "cwd": "${workspaceFolder}/backend/InternetBanking.API",
+      "stopAtEntry": false,
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    {
+      "name": "Frontend React",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "cwd": "${workspaceFolder}/frontend/internet-banking-app"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "InternetBanking - Backend + Frontend",
+      "configurations": ["Backend .NET 11", "Frontend React"]
+    }
+  ]
+}
